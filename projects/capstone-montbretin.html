@@ -90,6 +90,7 @@
       <li><strong>Team coordinator.</strong> The role rotated weekly; after my week the team asked me to keep it for the whole project. I sent agendas ahead, wrote minutes detailed enough that anyone who missed a meeting could catch up, captured professor and sponsor feedback at reviews, and called the in-person work sessions that carried us through both semester deadlines.</li>
       <li><strong>Heat-exchanger network (PFD 100):</strong> heat duties, log-mean temperature differences and exchanger areas for media and glucose sterilization.</li>
       <li><strong>P&amp;ID:</strong> the sterile media and sterile glucose feed lines into the bioreactor, with their control loops and interlocks.</li>
+      <li><strong>HAZOP:</strong> scribe for the team's two-session study of the fermenter node; I wrote the worksheet that went into the report.</li>
       <li><strong>Pipe and pump sizing</strong> for the plant.</li>
       <li><strong>Economics:</strong> built the economic model: capital estimate, operating costs, financed cash flow and IRR.</li>
       <li><strong>Biomass separation (PFD 400):</strong> PFD and material balances to complete solid-liquid separation of each 16 m³ fermentation batch within a 12-hour turnaround.</li>
@@ -274,6 +275,61 @@
       <li>Every controller has a redundant controller installed.</li>
       <li>A safety instrumented system (SIS) is implemented where required for safety functions.</li>
     </ol>
+  </div>
+
+  <div class="card" data-toc="HAZOP">
+    <div class="card-head"><span class="label">HAZOP: fed-batch and level-control node</span></div>
+    <p class="gist">The team ran a hazard and operability study (HAZOP) on the busiest part of the fermenter P&amp;ID. I was the scribe and wrote the worksheet that went into the report.</p>
+    <ul>
+      <li><strong>Node:</strong> the glucose feed (BF-113), fermenter R-301, and the recycle loop through pump P-304 and filter F-301. We chose it because fed-batch feeding and level control run at the same time, and the recycle loop has many points that can fail.</li>
+      <li><strong>Method:</strong> a guideword applied to a parameter gives a deviation (for example, higher level). For each deviation we recorded causes, consequences with no safeguards, the safeguards already on the drawing, a risk rank, and a recommendation with an owner.</li>
+      <li><strong>Scope:</strong> 9 deviations and 32 causes over two sessions, about 11 hours. The study led to 4 changes to the P&amp;ID.</li>
+    </ul>
+
+    <h3 class="sub">Worksheet excerpt: higher level in R-301</h3>
+    <div class="table-wrap">
+      <table class="units">
+        <thead><tr><th>Cause</th><th>Consequence, no safeguards</th><th>Existing safeguards</th><th>Recommendation</th><th>Safety risk (–)</th><th>Financial risk (–)</th></tr></thead>
+        <tbody>
+          <tr><td>Any feed valve fails open</td><td>Overflow into the waste-gas line; poor growth or cell death, depending on the feed; product lost</td><td>Level loop LT-101; manual drain and harvest valves</td><td>Bypass line to waste for emergency emptying</td><td class="num">4</td><td class="num">15</td></tr>
+          <tr><td>Outlet valve XV-101 fails closed</td><td>Overflow; P-304 runs without liquid and can pull a vacuum that collapses BL-307</td><td>Pressure indicators PI-101 and PI-103; interlocks on the feeds</td><td>Flow transmitter and indicator on BL-307</td><td class="num">12</td><td class="num">16</td></tr>
+          <tr><td>Recycle pump P-304 fails off</td><td>Overflow; backflow into the glucose feed; product lost</td><td>Interlocks on the feeds</td><td>Check valves; a redundant pump</td><td class="num">4</td><td class="num">15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Risk rank = severity × frequency, each scored 1 to 5, so 25 is the maximum. Excerpt from the team's worksheet (design report, Appendix H).</p>
+
+    <h3 class="sub">Changes made to the P&amp;ID</h3>
+    <ul class="decide">
+      <li><span class="d">Pressure</span><span>Pressure indicators on the glucose feed (PI-104) and the coolant inlet (PI-105), to catch build-up before a line or the cooling jacket ruptures.</span></li>
+      <li><span class="d">Concentration</span><span>A glucose concentration indicator on the feed line (AI-101), because a fault upstream in sterilization could send over-strength glucose to the fermenter.</span></li>
+      <li><span class="d">Sampling</span><span>Sample ports on R-301, to track glucose during fed-batch and check for contamination.</span></li>
+      <li><span class="d">Bypass</span><span>A bypass around filter F-301 to waste through XV-102, so the fermenter can be emptied in an emergency without rupturing the membrane.</span></li>
+    </ul>
+
+    <h3 class="sub">My part</h3>
+    <ul>
+      <li>Typed the worksheet live in both sessions as the team worked through each deviation, then finished it afterwards. That is the version in the design report.</li>
+      <li>Recorded both sessions in the meeting minutes.</li>
+      <li>The analysis was the whole team's, led by a teammate as moderator. Another teammate made the drawing changes and wrote the report section.</li>
+    </ul>
+
+    <details class="legend">
+      <summary>Risk matrix</summary>
+      <div class="table-wrap">
+        <table class="units">
+          <thead><tr><th>Severity</th><th>Frequent (5)</th><th>Probable (4)</th><th>Occasional (3)</th><th>Rare (2)</th><th>Improbable (1)</th></tr></thead>
+          <tbody>
+            <tr><td>5: fatality, irreversible environmental damage, over $1M</td><td class="num">25</td><td class="num">20</td><td class="num">15</td><td class="num">10</td><td class="num">5</td></tr>
+            <tr><td>4: severe injury, major environmental damage, $100k–1M</td><td class="num">20</td><td class="num">16</td><td class="num">12</td><td class="num">8</td><td class="num">4</td></tr>
+            <tr><td>3: lost-time accident, reportable environmental event, $10k–100k</td><td class="num">15</td><td class="num">12</td><td class="num">9</td><td class="num">6</td><td class="num">3</td></tr>
+            <tr><td>2: medical treatment, onsite release, $1k–10k</td><td class="num">10</td><td class="num">8</td><td class="num">6</td><td class="num">4</td><td class="num">2</td></tr>
+            <tr><td>1: minor exposure, localized spill, under $1k</td><td class="num">5</td><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Each cause was scored separately for health and safety, financial, reputation and environment. Severity assumes no safeguards; frequency allows for the safeguards already in place.</p>
+    </details>
   </div>
 
   <div class="card" data-toc="Biomass separation">
